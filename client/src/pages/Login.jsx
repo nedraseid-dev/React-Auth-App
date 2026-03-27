@@ -23,7 +23,6 @@ const Login = ({ onLogin }) => {
     setError('');
     setIsLoading(true);
 
-    // Simulate API call
     setTimeout(() => {
       const users = JSON.parse(localStorage.getItem('users') || '[]');
       const user = users.find(
@@ -43,23 +42,23 @@ const Login = ({ onLogin }) => {
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
       <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden transition-colors duration-300">
           <div className="p-8">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 mb-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 mb-4 transition-colors duration-300">
                 <LogIn className="h-8 w-8 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 transition-colors duration-300">
                 Welcome back
               </h2>
-              <p className="text-slate-600 dark:text-slate-300">
-                Enter your credentials to access your account
+              <p className="text-slate-600 dark:text-slate-300 transition-colors duration-300">
+                Sign in to your account
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
-                <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+                <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 transition-colors duration-300">
                   <p className="text-sm text-red-600 dark:text-red-400 text-center">
                     {error}
                   </p>
@@ -67,7 +66,7 @@ const Login = ({ onLogin }) => {
               )}
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 transition-colors duration-300">
                   Email Address
                 </label>
                 <div className="relative">
@@ -76,7 +75,7 @@ const Login = ({ onLogin }) => {
                     id="email"
                     name="email"
                     type="email"
-                    placeholder="m@example.com"
+                    placeholder="abebe@gmail.com"
                     className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
                     value={formData.email}
                     onChange={handleChange}
@@ -86,7 +85,7 @@ const Login = ({ onLogin }) => {
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 transition-colors duration-300">
                   Password
                 </label>
                 <div className="relative">
@@ -114,7 +113,7 @@ const Login = ({ onLogin }) => {
             </form>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-300">
                 Don't have an account?{' '}
                 <Link to="/signup" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
                   Sign up
