@@ -1,5 +1,7 @@
 {
   "dependencies": {
-    "@radix-ui/react-slot": "^1.2.4"
+    "@radix-ui/react-slot": "^1.2.4",
+    "framer-motion": "^12.38.0",
+    "react-hot-toast": "^2.6.0"
   }
 }

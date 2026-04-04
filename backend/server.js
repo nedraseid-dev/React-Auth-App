@@ -8,7 +8,6 @@ app.use(express.json());
 
 const users = [];
 
-// Signup
 app.post('/api/auth/signup', (req, res) => {
   const { fullname, username, email, phoneNumber, password, location, birthDate } = req.body;
   if (users.find(u => u.email === email)) {
@@ -20,7 +19,6 @@ app.post('/api/auth/signup', (req, res) => {
   res.json({ token, user: { ...newUser, password: undefined } });
 });
 
-// Login
 app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body;
   const user = users.find(u => u.email === email && u.password === password);
@@ -29,7 +27,6 @@ app.post('/api/auth/login', (req, res) => {
   res.json({ token, user: { ...user, password: undefined } });
 });
 
-// Get current user
 app.get('/api/auth/me', (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: 'No token' });

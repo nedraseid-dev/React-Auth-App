@@ -23,7 +23,7 @@ function AppRoutes() {
   );
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -32,5 +32,3 @@ function App() {
     </BrowserRouter>
   );
 }
-
-export default App;
