@@ -9,70 +9,42 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [token, setToken] = useState(localStorage.getItem('token'));
 
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/auth';
-
   useEffect(() => {
     if (token) {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      fetchUser();
+      axios.get('http://localhost:5000/api/auth/me')
+        .then(res => setUser(res.data))
+        .catch(() => logout())
+        .finally(() => setLoading(false));
     } else {
       setLoading(false);
     }
   }, [token]);
 
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const newToken = localStorage.getItem('token');
-      if (newToken && newToken !== token) {
-        setToken(newToken);
-        window.location.reload();
-      }
-    };
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, [token]);
-
-  const fetchUser = async () => {
-    try {
-      const response = await axios.get(`${API_URL}/me`);
-      setUser(response.data);
-    } catch (error) {
-      logout();
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const login = async (email, password) => {
     try {
-      const response = await axios.post(`${API_URL}/login`, { email, password });
-      const { token, user } = response.data;
+      const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const { token, user } = res.data;
       localStorage.setItem('token', token);
       setToken(token);
       setUser(user);
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      return { success: true, user };
-    } catch (error) {
-      return { success: false, error: error.response?.data?.message || 'Login failed' };
+      return { success: true };
+    } catch (err) {
+      return { success: false, error: err.response?.data?.message || 'Login failed' };
     }
   };
 
   const signup = async (userData) => {
     try {
-      const response = await axios.post(`${API_URL}/signup`, userData);
-      const { token, user } = response.data;
+      const res = await axios.post('http://localhost:5000/api/auth/signup', userData);
+      const { token, user } = res.data;
       localStorage.setItem('token', token);
       setToken(token);
       setUser(user);
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      return { success: true, user };
-    } catch (error) {
-      return { success: false, error: error.response?.data?.message || 'Signup failed' };
+      return { success: true };
+    } catch (err) {
+      return { success: false, error: err.response?.data?.message || 'Signup failed' };
     }
-  };
-
-  const socialLogin = (provider) => {
-    window.location.href = `http://localhost:5000/api/auth/${provider}`;
   };
 
   const logout = () => {
@@ -83,7 +55,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, socialLogin, logout, isAuthenticated: !!token, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, isAuthenticated: !!token, loading }}>
       {children}
     </AuthContext.Provider>
   );

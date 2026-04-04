@@ -8,6 +8,7 @@ router.post("/signup", (req, res) => {
   console.log("User Data:", username, email, password);
 
   res.json({
+    success: true, // ✅ IMPORTANT
     message: "Signup successful ✅",
     user: { username, email }
   });
@@ -18,7 +19,9 @@ router.post("/login", (req, res) => {
   const { email, password } = req.body;
 
   res.json({
-    message: "Login successful ✅"
+    success: true, // ✅ IMPORTANT
+    message: "Login successful ✅",
+    user: { email }
   });
 });
 
